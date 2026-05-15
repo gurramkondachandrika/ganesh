@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRF Data Science Batch-05</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #2563eb);
+      color: white;
+      padding: 20px 8%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #facc15;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 8%;
+      background: linear-gradient(to right, rgba(15,23,42,0.92), rgba(37,99,235,0.8)),
+      url('https://images.unsplash.com/photo-1526379095098-d400fd0bf935?q=80&w=1600&auto=format&fit=crop') center/cover;
+      color: white;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    .hero-text h1 {
+      font-size: 3.2rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .hero-text span {
+      color: #facc15;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #facc15;
+      color: #111;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+
+    .hero-image {
+      flex: 1;
+      text-align: center;
+      min-width: 300px;
+      margin-top: 30px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #555;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 15px;
+      color: #2563eb;
+    }
+
+    .stats {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.1);
+      padding: 35px 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-box h3 {
+      font-size: 2.8rem;
+      color: #facc15;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 20px;
+    }
+
+    .timeline-item {
+      background: white;
+      padding: 25px;
+      border-left: 6px solid #2563eb;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .timeline-item h4 {
+      color: #2563eb;
+      margin-bottom: 10px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 18px;
+      transition: 0.3s;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+
+    .footer {
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .footer p {
+      margin: 8px 0;
+    }
+
+    @media(max-width: 768px) {
+      .hero-text h1 {
+        font-size: 2.3rem;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">DRF AI/ML Batch-05</div>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>DR Reddy's Foundation <span>Data Science Batch-05</span></h1>
+      <p>
+        Empowering future innovators with Artificial Intelligence, Machine Learning,
+        Data Science, Python, Cloud, and Real-World Industry Projects.
+        This batch is focused on transforming students into skilled AI/ML professionals.
+      </p>
+
+      <a href="#modules" class="btn">Explore Program</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1200&auto=format&fit=crop" alt="AI ML">
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-title">
+      <h2>About The Program</h2>
+      <p>Building Industry Ready AI & ML Professionals</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Python">
+        <div class="card-content">
+          <h3>Python & Data Science</h3>
+          <p>
+            Learn Python programming, NumPy, Pandas, Data Visualization,
+            Statistics, and Exploratory Data Analysis.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=1200&auto=format&fit=crop" alt="Machine Learning">
+        <div class="card-content">
+          <h3>Machine Learning</h3>
+          <p>
+            Understand Supervised & Unsupervised Learning,
+            Model Building, Feature Engineering, and Deployment.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop" alt="Cloud">
+        <div class="card-content">
+          <h3>Cloud & AI Tools</h3>
+          <p>
+            Gain exposure to AWS Cloud, Generative AI,
+            AI Automation Tools, and Real-Time Project Work.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="section-title">
+      <h2 style="color:white;">Batch Highlights</h2>
+      <p style="color:#dbeafe;">Learning With Innovation & Technology</p>
+    </div>
+
+    <div class="stats-container">
+      <div class="stat-box">
+        <h3 id="students">0</h3>
+        <p>Students Trained</p>
+      </div>
+
+      <div class="stat-box">
+        <h3 id="projects">0</h3>
+        <p>Projects Built</p>
+      </div>
+
+      <div class="stat-box">
+        <h3 id="hours">0</h3>
+        <p>Learning Hours</p>
+      </div>
+
+      <div class="stat-box">
+        <h3 id="skills">0</h3>
+        <p>AI/ML Skills</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="modules">
+    <div class="section-title">
+      <h2>Learning Modules</h2>
+      <p>Industry Oriented Curriculum</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <h4>Module 1 - Python Programming</h4>
+        <p>Variables, Loops, Functions, OOPs, File Handling, and Automation.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h4>Module 2 - Data Analysis</h4>
+        <p>NumPy, Pandas, Data Cleaning, Visualization using Matplotlib & Seaborn.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h4>Module 3 - Machine Learning</h4>
+        <p>Regression, Classification, Clustering, Evaluation Metrics, and Model Optimization.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h4>Module 4 - AI & Cloud</h4>
+        <p>Generative AI, AWS EC2, S3, AI Automation Tools, and Deployment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-title">
+      <h2>AI & Data Science Gallery</h2>
+      <p>Innovation • Learning • Technology</p>
+    </div>
+
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Coding">
+      <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1200&auto=format&fit=crop" alt="Team Learning">
+      <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="Programming">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" alt="Students">
+    </div>
+  </section>
+
+  <section id="journey">
+    <div class="section-title">
+      <h2>Our Mission</h2>
+      <p>Transforming learners into AI professionals</p>
+    </div>
+
+    <div style="background:white; padding:40px; border-radius:20px; box-shadow:0 5px 20px rgba(0,0,0,0.08); text-align:center;">
+      <h3 style="font-size:2rem; color:#2563eb; margin-bottom:20px;">DRF Batch-05 Vision</h3>
+      <p style="max-width:900px; margin:auto; color:#444; font-size:1.05rem;">
+        DR Reddy's Foundation Data Science Batch-05 focuses on empowering students with future-ready
+        skills in Artificial Intelligence and Machine Learning. Through hands-on projects,
+        cloud deployment, coding practice, and industry-focused mentorship, students are prepared
+        for careers in Data Science, AI Engineering, and Cloud Technologies.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p><strong>DR Reddy's Foundation - Data Science Batch-05</strong></p>
+    <p>Artificial Intelligence & Machine Learning Program</p>
+    <p>Designed & Hosted on AWS EC2 + Apache Server</p>
+  </footer>
+
+  <script>
+    function counter(id, start, end, speed) {
+      let obj = document.getElementById(id);
+      let current = start;
+      let increment = end / 100;
+
+      let timer = setInterval(() => {
+        current += increment;
+        obj.innerText = Math.floor(current) + '+';
+
+        if(current >= end) {
+          obj.innerText = end + '+';
+          clearInterval(timer);
+        }
+      }, speed);
+    }
+
+    window.onload = () => {
+      counter('students', 0, 120, 25);
+      counter('projects', 0, 35, 30);
+      counter('hours', 0, 500, 10);
+      counter('skills', 0, 25, 35);
+    }
+  </script>
+
+</body>
+</html>
